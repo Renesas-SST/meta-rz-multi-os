@@ -146,7 +146,9 @@ static size_t get_device_size(const char *name)
     /* Vring control regions: 1MB each */
     if (strstr(name, "vring-ctl")) return CFG_VRING_CTL_SIZE;
 
-    /* Vring shared memory regions: 3MB each */
+    /* Vring shared memory regions: 3MB each, except the CR8 ch1 buffers
+     * (vring-shm1-c0 / vring-shm1-c1) which are 2MB */
+    if (strstr(name, "vring-shm1-c")) return CFG_VRING_SHM_CH1_SIZE;
     if (strstr(name, "vring-shm")) return CFG_VRING_SHM_SIZE;
 
     /* MHU shared memory: 4KB each */
@@ -275,11 +277,11 @@ static int init_memory_device(struct remoteproc *rproc) {
     add_memory_device(rproc, &prproc->vr_info[10], &shm[0]);            // 42f01000 (CM33 mhu-shm)
     add_memory_device(rproc, &prproc->vr_info[11], &shm[1]);            // 42f03000 (CR8 core0 mhu-shm)
     add_memory_device(rproc, &prproc->vr_info[12], &vrinfo[2].rsc);     // 42f04000 (CR8 core1 rsctbl)
-    add_memory_device(rproc, &prproc->vr_info[13], &vrinfo[2].ctl);     // 44000000 (CR8 core1 ch0 ctl)
-    add_memory_device(rproc, &prproc->vr_info[14], &vrinfo[2].shm);     // 44200000 (CR8 core1 ch0 shm)
+    add_memory_device(rproc, &prproc->vr_info[13], &vrinfo[2].ctl);     // 42800000 (CR8 core1 ch0 ctl)
+    add_memory_device(rproc, &prproc->vr_info[14], &vrinfo[2].shm);     // 42a00000 (CR8 core1 ch0 shm)
     add_memory_device(rproc, &prproc->vr_info[15], &shm[2]);            // 42f05000 (CR8 core1 mhu-shm)
-    add_memory_device(rproc, &prproc->vr_info[16], &vrinfo_ch1[2].ctl); // 44100000 (CR8 core1 ch1 ctl)
-    add_memory_device(rproc, &prproc->vr_info[17], &vrinfo_ch1[2].shm); // 44500000 (CR8 core1 ch1 shm)
+    add_memory_device(rproc, &prproc->vr_info[16], &vrinfo_ch1[2].ctl); // 42900000 (CR8 core1 ch1 ctl)
+    add_memory_device(rproc, &prproc->vr_info[17], &vrinfo_ch1[2].shm); // 42d00000 (CR8 core1 ch1 shm)
     return 0;
 
 error_return:
