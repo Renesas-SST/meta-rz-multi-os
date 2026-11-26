@@ -36,8 +36,8 @@
  *
  *         CR8 core1:
  *           rsctbl @ 0x42f04000, mhu-shm @ 0x42f05000
- *           ch0 ctl 0x44000000, ch0 shm 0x44200000
- *           ch1 ctl 0x44100000, ch1 shm 0x44500000
+ *           ch0 ctl 0x42800000, ch0 shm 0x42a00000
+ *           ch1 ctl 0x42900000, ch1 shm 0x42d00000
  *
  **************************************************************************/
 
@@ -156,8 +156,8 @@ struct ipi_info ipi[UIO_MAX] = {
  *
  *   vrinfo[2] = CR8 core1:
  *               rsc  @ 0x42f04000
- *               ctl0 @ 0x44000000
- *               shm0 @ 0x44200000
+ *               ctl0 @ 0x42800000
+ *               shm0 @ 0x42a00000
  */
 struct vring_info vrinfo[3] = {
     {
@@ -216,8 +216,8 @@ struct vring_info vrinfo[3] = {
  *                   shm1 @ 0x43d00000
  *
  *   vrinfo_ch1[2] = CR8 core1 ch1:
- *                   ctl1 @ 0x44100000
- *                   shm1 @ 0x44500000
+ *                   ctl1 @ 0x42900000
+ *                   shm1 @ 0x42d00000
  *
  * Only ctl and shm are populated (rsc is unused for ch1 the
  * resource table is shared with ch0 in each rsctbl block).
@@ -476,11 +476,11 @@ err1:
  *    [10]  42f01000  CM33 mhu-shm
  *    [11]  42f03000  CR8 core0 mhu-shm
  *    [12]  42f04000  CR8 core1 rsctbl
- *    [13]  44000000  CR8 core1 ch0 ctl
- *    [14]  44200000  CR8 core1 ch0 shm  ← CR8 core1 ch0
+ *    [13]  42800000  CR8 core1 ch0 ctl
+ *    [14]  42a00000  CR8 core1 ch0 shm  ← CR8 core1 ch0
  *    [15]  42f05000  CR8 core1 mhu-shm
- *    [16]  44100000  CR8 core1 ch1 ctl
- *    [17]  44500000  CR8 core1 ch1 shm  ← CR8 core1 ch1
+ *    [16]  42900000  CR8 core1 ch1 ctl
+ *    [17]  42d00000  CR8 core1 ch1 shm  ← CR8 core1 ch1
  */
 static int shm_slot_for_target(int mbx_id, int channel)
 {

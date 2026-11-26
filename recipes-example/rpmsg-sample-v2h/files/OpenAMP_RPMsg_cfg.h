@@ -39,8 +39,8 @@
 #define CFG_VRING_SHM_BASE0_PA    (0x43700000U)
 #define CFG_VRING_SHM_BASE0_VA    (CFG_VRING_SHM_BASE0_PA + VA_OFFSET)
 #define CFG_VRING_SHM_SIZE0       (VRING_SHM_SIZE)
-#define CFG_VRING_CTL_NAME0       "44000000.vring-ctl0-c1"
-#define CFG_VRING_SHM_NAME0       "44200000.vring-shm0-c1"
+#define CFG_VRING_CTL_NAME0       "42800000.vring-ctl0-c1"
+#define CFG_VRING_SHM_NAME0       "42a00000.vring-shm0-c1"
 #define VRING_NOTIFYID0           (0U)
 
 
@@ -53,8 +53,8 @@
 #define CFG_VRING1_BASE1_VA       (CFG_VRING1_BASE1_PA + VA_OFFSET)
 #define CFG_VRING_SHM_BASE1_PA    (0x43b00000U)
 #define CFG_VRING_SHM_BASE1_VA    (CFG_VRING_SHM_BASE1_PA + VA_OFFSET)
-#define CFG_VRING_CTL_NAME1       "44100000.vring-ctl1-c1"
-#define CFG_VRING_SHM_NAME1       "44500000.vring-shm1-c1"
+#define CFG_VRING_CTL_NAME1       "42900000.vring-ctl1-c1"
+#define CFG_VRING_SHM_NAME1       "42d00000.vring-shm1-c1"
 
 #define CFG_VRING_SHM_SIZE1       (VRING_SHM_SIZE)
 #define CFG_VRING_SIZE1           (VRING_SIZE)
