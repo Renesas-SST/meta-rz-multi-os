@@ -68,6 +68,7 @@ do { \
 #define CFG_RSCTBL_SIZE         (0x00001000U)  /* 4KB - resource table */
 #define CFG_VRING_CTL_SIZE      (0x00100000U)  /* 1MB - vring control region */
 #define CFG_VRING_SHM_SIZE      (0x00300000U)  /* 3MB - vring shared memory */
+#define CFG_VRING_SHM_CH1_SIZE  (0x00200000U)  /* 2MB - CR8 ch1 vring shared memory (vring-shm1-c*) */
 #define CFG_MHU_SHM_SIZE        (0x00001000U)  /* 4KB - MHU shared memory */
 
 // Mailbox config
